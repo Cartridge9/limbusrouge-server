@@ -1,0 +1,18 @@
+spring:
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    defer-datasource-initialization: true
+    datasourse:
+      url: jdbc:h2:mem:testdb
+      username: sa
+    h2:
+      console:
+        enabled: true
+jwt:
+  issuer: pjmin0923@gmail.com
+  secret_key: asdfqweivo230fjrenvafsdafewf3232fasdafawef23
+  access_expiration_minutes: 15
+  refresh_expiration_days: 14
