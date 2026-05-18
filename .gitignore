@@ -1,4 +1,5 @@
 HELP.md
+server_project_planner.md
 .gradle
 build/
 !gradle/wrapper/gradle-wrapper.jar
