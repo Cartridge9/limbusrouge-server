@@ -1,6 +1,7 @@
 package dev.pjmin.limbusrougeserver.service;
 
 import dev.pjmin.limbusrougeserver.domain.RefreshToken;
+import dev.pjmin.limbusrougeserver.exception.InvalidTokenException;
 import dev.pjmin.limbusrougeserver.repository.RefreshTokenRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,7 +16,7 @@ public class RefreshTokenImpl implements RefreshTokenService {
     public RefreshToken findByRefreshToken(String refreshToken) {
         return refreshTokenRepository
                 .findByRefreshToken(refreshToken)
-                .orElseThrow(() -> new IllegalArgumentException("Unexpected Token"));
+                .orElseThrow(() -> new InvalidTokenException("Unexpected Token"));
     }
 
     @Transactional // 롤백, 모두 성공, 모두 실패

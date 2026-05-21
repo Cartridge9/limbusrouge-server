@@ -3,6 +3,7 @@ package dev.pjmin.limbusrougeserver.service;
 import dev.pjmin.limbusrougeserver.domain.User;
 import dev.pjmin.limbusrougeserver.domain.UserRole;
 import dev.pjmin.limbusrougeserver.dto.SignupRequest;
+import dev.pjmin.limbusrougeserver.exception.InvalidTokenException;
 import dev.pjmin.limbusrougeserver.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -35,6 +36,6 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User findById(Long id) {
-        return userRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Unexpected Token"));
+        return userRepository.findById(id).orElseThrow(() -> new InvalidTokenException("Unexpected Token"));
     }
 }

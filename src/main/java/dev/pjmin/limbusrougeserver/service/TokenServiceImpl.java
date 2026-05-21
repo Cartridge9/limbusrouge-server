@@ -3,6 +3,7 @@ package dev.pjmin.limbusrougeserver.service;
 import dev.pjmin.limbusrougeserver.config.JwtProperties;
 import dev.pjmin.limbusrougeserver.config.TokenProvider;
 import dev.pjmin.limbusrougeserver.domain.User;
+import dev.pjmin.limbusrougeserver.exception.InvalidTokenException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -19,7 +20,7 @@ public class TokenServiceImpl implements TokenService {
     @Override
     public String createNewAccessToken(String refreshToken) {
         if (tokenProvider.validToken(refreshToken) == false) {
-            throw new IllegalArgumentException("Invalid Token");
+            throw new InvalidTokenException("Invalid Token");
         }
         Long userId = refreshTokenService.findByRefreshToken(refreshToken).getUserId();
         User userById = userService.findById(userId);
