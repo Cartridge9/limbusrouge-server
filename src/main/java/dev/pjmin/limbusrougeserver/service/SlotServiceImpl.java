@@ -55,57 +55,6 @@ public class SlotServiceImpl implements SlotService {
         }
     }
 
-    @Override
-    @Transactional
-    public void createSlot(Long userId, Integer slotIndex) {
-        validateSlotIndex(slotIndex);
-        Slot slot = slotRepository.findByUserIdAndSlotIndex(userId, slotIndex).orElse(null);
-        if (slot == null) {
-            slotRepository.save(
-                    Slot.builder().user(userRepository.getReferenceById(userId)).slotIndex(slotIndex).build()
-            );
-        } else {
-            throw new RuntimeException("slot already exists");
-        }
-    }
-
-    @Override
-    @Transactional
-    public void deleteSlot(Long userId, Integer slotIndex) {
-        validateSlotIndex(slotIndex);
-        Slot slot = slotRepository.findByUserIdAndSlotIndex(userId, slotIndex)
-                .orElseThrow(() -> new IllegalStateException("slot not exists"));
-        slotRepository.delete(slot);
-    }
-
-//    @Override
-//    @Transactional
-//    public SlotResponse saveRunData(Long userId, Integer slotIndex, String data) {
-//        validateSlotIndex(slotIndex);
-//        if (data == null || data.isBlank()) {
-//            throw new IllegalArgumentException("run data is required");
-//        }
-//        validateJson(data);
-//        Slot slot = slotRepository.findByUserIdAndSlotIndex(userId, slotIndex)
-//                .orElseThrow(() -> new IllegalStateException("slot is not exists"));
-//
-//        RunData runData = slot.getRunData();
-//        if (runData == null) {
-//            runData = new RunData(slot, data);
-//            slot.assignRunData(runData);
-//            runDataRepository.save(runData);
-//        } else {
-//            runData.update(data);
-//        }
-//
-//        return new SlotResponse(slotIndex, data);
-
-//    }
-
-    private boolean checkSlotIsNull(Long userId, Integer slotIndex) {
-        return slotRepository.findByUserIdAndSlotIndex(userId, slotIndex).isEmpty();
-    }
-
     private void validateSlotIndex(Integer slotIndex) {
         if (slotIndex == null || slotIndex < MIN_SLOT_INDEX || slotIndex > MAX_SLOT_INDEX) {
             throw new IllegalArgumentException("slot index must be between 0 and 4");

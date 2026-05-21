@@ -24,21 +24,6 @@ public class RunDataServiceImpl implements RunDataService {
 
     @Override
     @Transactional
-    public RunData createRunData(Slot slot) {
-        if (slot == null) {
-            throw new IllegalArgumentException("slot is required");
-        }
-        RunData runData = slot.getRunData();
-        if (runData != null) {
-            return runData;
-        }
-        RunData created = new RunData(slot, "{}");
-        slot.assignRunData(created);
-        return runDataRepository.save(created);
-    }
-
-    @Override
-    @Transactional
     public SlotResponse saveRunData(Long userId, Integer slotIndex, String data) {
         validateSlotIndex(slotIndex);
         if (data == null || data.isBlank()) {
