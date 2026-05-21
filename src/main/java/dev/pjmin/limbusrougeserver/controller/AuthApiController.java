@@ -15,23 +15,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RequiredArgsConstructor
-@RestController /** Controller + ResponseBody */
+@RestController
 @RequestMapping("/api/auth")
 public class AuthApiController {
     private final AuthService authService;
     private final UserService userService;
 
-    /**
-     * 1. @RequestBody : body -> req -> json
-     * 2. @ModelAttribute : form 자바객체로 한번 받음
-     * 3. @RequestParam : get(?a=3), form
-     * 4. @PathVariable : /user/1/path/2
-     *
-     * 5. @RequestHeader : 헤더값 추출할 때
-     * 6. @CookieValue : 쿠키 값
-     * 7. @RequestPart : 파일 + 데이터
-     * 8. @HttpServletRequest :
-     * */
     @PostMapping("/signup")
     public ResponseEntity<UserResponse> signup(@RequestBody SignupRequest req) {
         User user = userService.signup(req);
