@@ -1,5 +1,6 @@
 package dev.pjmin.limbusrougeserver.domain;
 
+import org.hibernate.annotations.Check;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
@@ -10,6 +11,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
+@Check(constraints = "slot_index between 0 and 4")
 @Table(
         name = "slot",
         uniqueConstraints = {
@@ -44,5 +46,13 @@ public class Slot {
                 Integer slotIndex) {
         this.user = user;
         this.slotIndex = slotIndex;
+    }
+
+    public void assignRunData(RunData runData) {
+        this.runData = runData;
+    }
+
+    public void clearRunData() {
+        this.runData = null;
     }
 }
