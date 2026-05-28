@@ -33,7 +33,7 @@ public class CustomUserDetails implements UserDetails {
     /** 유저 비밀번호 */
     @Override
     public @Nullable String getPassword() {
-        return "";
+        return user.getPassword();
     }
 
     /** 유저 이름 리턴 */
