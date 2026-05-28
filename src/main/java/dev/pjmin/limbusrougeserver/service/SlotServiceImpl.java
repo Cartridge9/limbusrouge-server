@@ -3,6 +3,7 @@ package dev.pjmin.limbusrougeserver.service;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import dev.pjmin.limbusrougeserver.domain.Slot;
+import dev.pjmin.limbusrougeserver.domain.User;
 import dev.pjmin.limbusrougeserver.dto.SlotResponse;
 import dev.pjmin.limbusrougeserver.repository.SlotRepository;
 import dev.pjmin.limbusrougeserver.repository.UserRepository;
@@ -13,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -45,13 +47,22 @@ public class SlotServiceImpl implements SlotService {
     @Override
     @Transactional
     public void createDefaultSlotsForUser(Long userId) {
+        List<Slot> existingSlots = slotRepository.findByUserIdOrderBySlotIndexAsc(userId);
+        Set<Integer> existingIndices = existingSlots.stream()
+                .map(Slot::getSlotIndex)
+                .collect(Collectors.toSet());
+
+        User userRef = userRepository.getReferenceById(userId);
+        List<Slot> slotsToCreate = new ArrayList<>();
         for (int index = MIN_SLOT_INDEX; index <= MAX_SLOT_INDEX; index++) {
-            Slot slot = slotRepository.findByUserIdAndSlotIndex(userId, index).orElse(null);
-            if (slot == null) {
-                slotRepository.save(
-                        Slot.builder().user(userRepository.getReferenceById(userId)).slotIndex(index).build()
-                );
+            if (existingIndices.contains(index)) {
+                continue;
             }
+            slotsToCreate.add(Slot.builder().user(userRef).slotIndex(index).build());
+        }
+
+        if (slotsToCreate.isEmpty() == false) {
+            slotRepository.saveAll(slotsToCreate);
         }
     }
 
