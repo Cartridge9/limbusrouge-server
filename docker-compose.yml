@@ -1,0 +1,8 @@
+services:
+  spring-boot-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: 3310_parkjaemin
+    ports:
+      - "8080:8080"
