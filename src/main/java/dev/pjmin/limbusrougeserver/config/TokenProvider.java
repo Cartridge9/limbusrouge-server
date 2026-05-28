@@ -45,8 +45,9 @@ public class TokenProvider {
 
     public String generateToken(User user, Duration duration) {
         Date now = new Date();
+        Date expiry = new Date(now.getTime() + duration.toMillis());
         return makeToken(
-                new Date(),
+                expiry,
                 user
         );
     }
@@ -96,7 +97,7 @@ public class TokenProvider {
     }
 
     public Long getUserId(String token) {
-        return getClaims(token).get("id", Long.class);
+        return getClaims(token).get("userId", Long.class);
     }
 
     /** Security랑 연결하기
@@ -120,4 +121,3 @@ public class TokenProvider {
     }
 
 }
-
